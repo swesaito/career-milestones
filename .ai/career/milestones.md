@@ -89,7 +89,7 @@ Senior Software Engineer with 10+ years of experience building scalable backend 
 **Company:** FullStack Labs (client: Paciolan)
 **Problem:** An external penetration test found an alias-overloading denial-of-service vulnerability on the high-traffic consumer GraphQL gateway, reproduced with a **100-alias query**.
 
-**Action:** Initiated and co-designed the fix, enforcing query complexity limits and schema-level security directives with Node.js, GraphQL, and GraphQL Armor.
+**Action:** Initiated and designed the fix, enforcing query complexity limits and schema-level security directives with Node.js, GraphQL, and GraphQL Armor.
 
 **Impact:** Queries are now capped at **250 tokens**, blocking the alias-overloading pattern the pen tester reproduced and protecting gateway availability under load.
 
@@ -193,7 +193,7 @@ Senior Software Engineer with 10+ years of experience building scalable backend 
 
 ### Resume Bullets — Paciolan
 - Worked on 15 of 39 legacy back-office screens (38%) in Paciolan's migration to React microfrontends and microservices, shipping work on 12 and closing 36 tickets by guiding an AI code generation agent (Claude) through iterative review cycles.
-- Initiated and co-designed the fix for an external pen-test finding (alias-overloading denial of service, reproduced with a 100-alias query) on the high-traffic consumer GraphQL gateway, enforcing a 250-token query limit and schema-level security directives with Node.js, GraphQL, and GraphQL Armor.
+- Initiated and designed the fix for an external pen-test finding (alias-overloading denial of service, reproduced with a 100-alias query) on the high-traffic consumer GraphQL gateway, enforcing a 250-token query limit and schema-level security directives with Node.js, GraphQL, and GraphQL Armor.
 - Built installment-plan (Bill Plans) checkout across the cart frontend, cart and order microservices, and DynamoDB; the flow was load-tested at 13,194 orders and about 3,950 tickets per minute with 250 concurrent users.
 - Extended the cart microservice to persist donation offers and round-ups and added checkout load tests to the pipeline; the flow sustained about 3,580 tickets per minute with 250 concurrent users.
 - Implemented PCI DSS password controls across account and auth services: lockout after 6 failed logins, a block on reusing the last 4 passwords, and 12 to 16 character operator passwords.
