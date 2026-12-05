@@ -33,7 +33,7 @@ Senior Software Engineer with 10+ years of experience building scalable backend 
 
 **Action:** Acted as an AI-augmented engineer — using Claude as a code generation agent to transcript and migrate legacy screens into modern React.js microfrontends and NestJS microservices. Responsibilities included monitoring agent output, reviewing generated code for correctness and standards compliance, and providing precise feedback to guide iterative generation cycles.
 
-**Impact:** Delivered **3+ microfrontends and microservices** integrated into the Paciolan Pac-IO system, accelerating modernization without proportional increase in engineering headcount.
+**Impact:** Worked on **15 of the 39 legacy screens (38%)** in the migration program, shipped work on **12**, and closed **36 tickets**. Resolved a **23-rule parity audit** on one migrated screen. Accelerated modernization without a proportional increase in engineering headcount.
 
 **AI / Knowledge Signal:** Human-in-the-loop AI workflows, prompt engineering for code generation, code review at scale, LLM-assisted software delivery, microfrontend and microservices architecture.
 
@@ -86,14 +86,120 @@ Senior Software Engineer with 10+ years of experience building scalable backend 
 ---
 
 ### Platform Security & Reliability — GraphQL Armor
-**Company:** FullStack Labs
-**Problem:** High-traffic GraphQL APIs were vulnerable to alias-based attacks, threatening platform availability under load.
+**Company:** FullStack Labs (client: Paciolan)
+**Problem:** An external penetration test found an alias-overloading denial-of-service vulnerability on the high-traffic consumer GraphQL gateway, reproduced with a **100-alias query**.
 
-**Action:** Implemented GraphQL Armor and schema directives to enforce query complexity limits and execution boundaries.
+**Action:** Initiated and designed the fix, enforcing query complexity limits and schema-level security directives with Node.js, GraphQL, and GraphQL Armor.
 
-**Impact:** Reduced GraphQL alias attacks by **~90%**, protecting platform availability under heavy load.
+**Impact:** Queries are now capped at **250 tokens**, blocking the alias-overloading pattern the pen tester reproduced and protecting gateway availability under load.
 
 **AI / Knowledge Signal:** Query complexity control, adversarial input patterns, system resilience — critical for protecting AI inference endpoints from abuse and denial-of-service patterns.
+
+---
+
+### Installment Checkout — Bill Plans
+**Company:** FullStack Labs (client: Paciolan)
+**Problem:** Customers needed to pay for ticket orders in installments (a deposit or past payment plus future payments) during checkout.
+
+**Action:** Built installment-plan checkout across the cart frontend, the cart and order microservices, and DynamoDB.
+
+**Impact:** The checkout flow was load-tested with 250 concurrent users for 10 minutes (Jan 2026): **13,194 orders and 39,582 tickets (3,958 tickets/min)** for deposit-plus-future-payment plans, and **10,608 orders (3,182 items/min)** for past-payment-plus-future-payment plans. Results cover the whole checkout flow, which several engineers built.
+
+**AI / Knowledge Signal:** Payment flows, multi-service data consistency, load testing of high-stakes transactional paths.
+
+---
+
+### Cart Extensions — Donation Offers, Round-Ups and Combos
+**Company:** FullStack Labs (client: Paciolan)
+**Problem:** The cart needed to support donation offers, round-ups, and multi-event combo items.
+
+**Action:** Extended the cart microservice to add and persist donation offers and round-ups, and added cart and checkout load tests to the pipeline. Updated the cart microservice's seat search to support combo (multi-event) items.
+
+**Impact:** With 250 concurrent users for 10 minutes, the Donation Offers and Round-Ups flow reached **11,942 orders (about 3,580 tickets/min)** in a practice run (Feb 2025), and the Combos flow reached **10,901 orders on a 7-event, 90,000-seat season combo** (May 2025). Results cover the whole checkout flow.
+
+**AI / Knowledge Signal:** Performance testing in CI, transactional cart design, bursty-load readiness.
+
+---
+
+### PCI DSS Compliance — Account & Auth Services
+**Company:** FullStack Labs (client: Paciolan)
+**Problem:** Account and authentication services had to meet PCI DSS password requirements.
+
+**Action:** Implemented PCI DSS password controls across account and auth services: login lockout, password-reuse blocking, and longer operator passwords.
+
+**Impact:** Lockout after **6 failed logins**, reuse of the **last 4 passwords** blocked, and operator passwords lengthened to **12 to 16 characters**.
+
+**AI / Knowledge Signal:** Compliance engineering, authentication security, regulated payment environments.
+
+---
+
+### Vulnerability Remediation
+**Company:** FullStack Labs (client: Paciolan)
+**Problem:** Critical and high security vulnerabilities were reported in OTP, email notification, and account login services.
+
+**Action:** Remediated the vulnerabilities, including Node.js and AWS SDK v3 upgrades.
+
+**Impact:** Critical and high findings resolved across **4 services**.
+
+**AI / Knowledge Signal:** Dependency hygiene, secure upgrades, production risk reduction.
+
+---
+
+### Elasticsearch v2 → v8 Migration
+**Company:** FullStack Labs (client: Paciolan)
+**Problem:** Services depended on Elasticsearch v2, which had to be migrated to v8.
+
+**Action:** Delivered index, alias, and reindexing work for the migration across Java and Node.js services.
+
+**Impact:** Closed **13 tickets** in the migration.
+
+**AI / Knowledge Signal:** Search infrastructure, zero-downtime reindexing with aliases, cross-language service work.
+
+---
+
+### Account Linking & OTP Activation
+**Company:** FullStack Labs (client: Paciolan)
+**Problem:** Customers needed to link accounts and activate them by email or OTP.
+
+**Action:** Built REST and GraphQL endpoints for account linking and email/OTP activation: linked and locked status, preferred email, and recent activity.
+
+**Impact:** Closed about **25 tickets** in one epic.
+
+**AI / Knowledge Signal:** Identity and verification flows, API design across REST and GraphQL.
+
+---
+
+### Architecture & Technical Documentation
+**Company:** FullStack Labs (client: Paciolan)
+**Problem:** Teams needed shared API and data contracts, documentation standards, and a diagnosis of slow customer search.
+
+**Action:** Authored API and DynamoDB contracts and microservice documentation standards. Ran a spike that traced slow customer search to live database scans and proposed a per-tenant search index.
+
+**Impact:** Authored **9 technical documents**. The spike found about **12 live database scans per two-word search** and proposed replacing them with **1 index query** (decision pending).
+
+**AI / Knowledge Signal:** System diagnosis, data access design, written technical communication.
+
+---
+
+### Delivery Record — Paciolan
+**Company:** FullStack Labs (client: Paciolan)
+
+- Closed **212 tickets** from 2023 to 2026: 110 stories, 67 bugs, 18 subtasks, 13 tasks, 4 spikes.
+- Accounts project (closed tickets since Nov 2022): **163 tickets**, 5th of 24 people; **140 stories and bugs**, 4th of 24; about **22% above** the core-team median (134); **3rd of 13** in 2024 (81 tickets) and **4th of 13** in 2025 (49 tickets); 9% of all closed project tickets (163 of 1,809).
+
+> Counts include only tickets assigned to me. The Accounts comparison leaves out 48 tickets from other projects and does not adjust for role, time on the team, or ticket size. Compiled from Jira and Confluence on 3 Dec 2026; GitLab merge request and commit counts are not included.
+
+---
+
+### Resume Bullets — Paciolan
+- Worked on 15 of 39 legacy back-office screens (38%) in Paciolan's migration to React microfrontends and microservices, shipping work on 12 and closing 36 tickets by guiding an AI code generation agent (Claude) through iterative review cycles.
+- Initiated and designed the fix for an external pen-test finding (alias-overloading denial of service, reproduced with a 100-alias query) on the high-traffic consumer GraphQL gateway, enforcing a 250-token query limit and schema-level security directives with Node.js, GraphQL, and GraphQL Armor.
+- Built installment-plan (Bill Plans) checkout across the cart frontend, cart and order microservices, and DynamoDB; the flow was load-tested at 13,194 orders and about 3,950 tickets per minute with 250 concurrent users.
+- Extended the cart microservice to persist donation offers and round-ups and added checkout load tests to the pipeline; the flow sustained about 3,580 tickets per minute with 250 concurrent users.
+- Implemented PCI DSS password controls across account and auth services: lockout after 6 failed logins, a block on reusing the last 4 passwords, and 12 to 16 character operator passwords.
+- Remediated critical and high security vulnerabilities in 4 services, including Node.js and AWS SDK v3 upgrades.
+- Delivered 13 tickets for the Elasticsearch v2 to v8 migration across Java and Node.js services.
+- Closed 212 tickets from 2023 to 2026 (110 stories, 67 bugs); ranked 3rd of 13 on the Accounts team by closed tickets in 2024.
 
 ---
 
